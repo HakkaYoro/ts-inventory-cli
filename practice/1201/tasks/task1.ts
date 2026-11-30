@@ -1,0 +1,176 @@
+// ═══════════════════════════════════════════════════════════════
+// TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = mié 2-dic: lo que queda
+// afuera del API (el test del dominio en order-frontend, la forma del
+// GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
+// order-api dbe4a55 (spec 8 verdes + 1 todo, push OK). DB consultada
+// hoy en copia (solo lectura): 212 pedidos, 11 clientes, precio NULL en
+// los 212, item lleno en los 212, clienteId lleno en los 212.
+//
+// Contexto: desde el jueves tu API guarda pedidos a medias. POST /orders
+// da 500 (NOT NULL: order.item) y GET /orders responde objetos sin id,
+// sin item y sin cliente — por eso tu /pedidos muestra «Cliente sin
+// nombre». La causa está en tres líneas: OrderDelNegocio solo conoce
+// cantidad, precio y total (domain/entities/order.entity.ts líneas 5-7).
+// Hoy el agregado crece, el adapter guarda y lee el pedido COMPLETO y
+// el POST responde 201. Son 3 archivos tuyos de order-api (dominio,
+// adapter, service) + 2 tests del spec. Un paso por ronda, con la
+// salida pegada después de cada uno.
+//
+// ═══════════ WARM-UP (2 puntos) ═══════════
+//
+// 0. COBRO DE C.1. El viernes escribiste «ni idea» ante «¿qué ganaste
+//    invirtiendo la dependencia del service?». Hoy tienes los números.
+//    Corre en order-api:
+//      git show 1f6c0ec:src/orders/orders.service.spec.ts | grep -c mockImplementation
+//      git show dbe4a55:src/orders/orders.service.spec.ts | grep -c mockImplementation
+//      git diff --stat 1f6c0ec dbe4a55 -- src/orders/orders.service.spec.ts
+//    (a) Con esos tres resultados, responde la pregunta de entrevista en
+//        DOS líneas, con los números adentro. (Invertir la dependencia =
+//        el service pide una interfaz TUYA en vez del Repository de
+//        TypeORM.)
+//          R.P.:
+//
+// 1. TU PANTALLA HOY. order-frontend/src/Pedidos.tsx, líneas 5-12: el
+//    tipo ApiOrder espera id, item, cantidad y cliente. Línea 38:
+//    order.cliente?.nomCompleto ?? "Cliente sin nombre".
+//    (a) Hoy GET /orders no manda ni cliente ni item. Solo con el código
+//        (sin botar nada): ¿qué texto lleva cada fila de /pedidos en el
+//        nombre y en el pedido? ¿Y qué imprime `cantidad` si la API
+//        manda {value: 2} donde el tipo dice number?
+//          R.P.:
+//
+// ═══════════ PARTE A — TU CÓDIGO DE HACE UN MES (corto) ═══════════
+//
+// A.1 El D36 (28-oct) ya cargaste una relación en un find(). Corre:
+//       git show 5e6608b -- src/orders/orders.service.ts
+//     (a) ¿Qué opción le pasaste al find() para que el cliente llegara
+//        dentro del pedido? Cópiala exacta. La necesitas en B.2(b).
+//          R.P.:
+//
+// ═══════════ PARTE B — DOMINIO → ADAPTER → SERVICE → EN VIVO ═══════════
+//
+// B.0 LA DECISIÓN (antes de teclear). El agregado necesita saber QUIÉN
+//     pide. Dos caminos válidos: (1) guardar solo el id del cliente;
+//     (2) guardar id + nomCompleto. Mira Pedidos.tsx línea 38 otra vez.
+//     (a) ¿Cuál eliges y por qué? UNA línea con la razón.
+//          R.P.:
+//     (b) PREDICE qué verá /pedidos en la columna del cliente con CADA
+//        camino (dos líneas).
+//          R.P.:
+//
+// B.1 EL DOMINIO. domain/entities/order.entity.ts: OrderDelNegocio gana
+//     id, item y cliente (según tu B.0). REGLA DDD de la casa: cero
+//     imports de Nest o TypeORM — TS pelado. Molde para el cliente del
+//     pedido: tus Value Objects (cantidad-del-negocio.ts, money.ts) —
+//     constructor que rechaza lo inválido (id no positivo, nombre
+//     vacío, item vacío). Cómo recibir los datos en crear() (posiciones
+//     u objeto) es decisión tuya. Y agregarItem (líneas 28-34) usa el
+//     constructor viejo: actualízalo o retíralo con una línea de razón —
+//     nada de código muerto. Corre: npx tsc --noEmit
+//     PREDICCIÓN antes de correr: ¿cuántos errores y en qué archivos?
+//          R.P. (predicción):
+//          R.P. (resultado — cuántos, qué familia de error, qué archivos):
+//
+// B.2 EL ADAPTER. typeorm-orders.repository.ts. Tres cosas:
+//     (a) guardar (líneas 24-29): guarda el pedido COMPLETO — item,
+//         cantidad, precio y el cliente. OJO: fila.cliente es de tipo
+//         Clientes (TypeORM) y lo que trae tu pedido es de tu dominio:
+//         tsc te lo va a decir. Para la relación no cargues al cliente
+//         de la DB: asígnale a fila.cliente un Clientes con SOLO el id.
+//     (b) buscarPorId (línea 16) y buscarTodos (línea 21): devuelven el
+//         pedido completo (id, item, cliente). PREDICE: si los dejas
+//         como están y solo cambias la llamada a crear(), ¿qué pasa con
+//         GET /orders? Corre el server y lee el error del log.
+//          R.P. (predicción):
+//          R.P. (resultado — código HTTP + la línea del log):
+//     (c) PREDICE: si guardar NO manda el cliente, ¿qué responde el
+//        POST: 500 o 201? Pruébalo UNA vez (sin el cliente) y mira la
+//        tabla: sqlite3 order-data.sqlite 'select id, clienteId from
+//        "order" order by id desc limit 1;' Si salió una fila huérfana
+//        (clienteId vacío), bórrala: sqlite3 order-data.sqlite 'delete
+//        from "order" where id = <esa>;'. Después devuelve el cliente
+//        a guardar.
+//          R.P. (predicción + resultado — código HTTP y la fila):
+//
+// B.3 EL SERVICE. orders.service.ts líneas 21-34 ya resuelven al cliente
+//     (existente o nuevo). Líneas 35-38 arman el pedido con solo
+//     cantidad y precio. Haz que el pedido nazca completo: item, cantidad,
+//     precioUnitarioCentavos y el cliente de TU dominio, construido a
+//     partir del Clientes que ya tienes en la mano — en las DOS ramas.
+//     npx tsc --noEmit → 0. No cambies el contrato del service (create
+//     sigue devolviendo Promise<void>).
+//          R.P.:
+//
+// B.4 EN VIVO. Bota el server (puerto de TU .env) y corre, pegando la
+//     salida cruda de cada una:
+//       curl -s -w '\nHTTP %{http_code}\n' -H "x-api-key: <tu key>" -H 'Content-Type: application/json' -d '{"cliente":{"id":5,"nomCompleto":"X"},"item":"Dango","cantidad":4,"precioUnitarioCentavos":125}' http://localhost:<puerto>/orders
+//     (a) Ese POST → ¿201? (el 500 del jueves murió).
+//     (b) Otro POST con {"cliente":{"nomCompleto":"Yuyuko Saigyouji"},"item":"Sake","cantidad":2,"precioUnitarioCentavos":300} → ¿201? ¿qué id de cliente nuevo se creó?
+//     (c) POST con "id":999 → ¿qué código y qué mensaje?
+//     (d) POST con "item":"" → ¿qué código y QUIÉN lo rechazó (el DTO o
+//         tu dominio)? Pista: el mensaje.
+//     (e) GET /orders → ¿cuántos? Pega UNO de los nuevos y el de id 2.
+//     (f) GET /orders/<id del primer POST> → pega la salida.
+//          R.P.:
+//
+// B.5 EL SPEC. Los dos tests que llaman a OrderDelNegocio.crear(6, 250)
+//     (líneas 68 y 81) quedaron rojos con la firma nueva. Ajustálalos y
+//     en el test de create (líneas 56-60) agrega dos aserciones: el
+//     objeto que recibió guardar tiene tu item y el id del cliente 5.
+//       npx vitest run src/orders/orders.service.spec.ts
+//     (a) Pega la línea «Tests». Queda 1 it.todo («id 1, id 2»): déjalo.
+//          R.P.:
+//
+// ═══════════ PARTE C — cierre conceptual ═══════════
+//
+// C.1 En B.4(d) te respondió 400. ¿Quién rechazó el item vacío: el DTO
+//     o tu dominio? Y entonces: ¿para qué sirve el invariante que
+//     escribiste en el dominio si el DTO ya frena? Dos líneas.
+//          R.P.:
+//
+// C.2 En B.2(c) viste qué hizo tu tabla con un pedido sin cliente. Tu
+//     dominio lo rechazó — pero recién al LEER. ¿Dónde tenía que frenar
+//     antes, y quién es el responsable: la tabla, el adapter o el
+//     dominio? Dos líneas.
+//          R.P.:
+//
+// C.3 Las 212 filas viejas salieron con total 0 (B.4e): la API dice
+//     «pagó 0» por pedidos que en realidad no saben cuánto pagaron. Se
+//     decide en D44. Escribe en UNA línea la pregunta que le harías a
+//     Santiago sobre esto.
+//          R.P.:
+//
+// C.4 Veredicto del registro concreto (2ª vez): ¿cada paso tenía un
+//     comando, un archivo y un número? ¿Qué sobró o qué faltó? UNA línea.
+//          R.P.:
+//
+// ═══════════ CIERRE ═══════════
+// - tsc 0 en order-api (npx tsc --noEmit) y vitest 8 verdes + 1 todo.
+// - NO toques hoy order-frontend: su test del dominio
+//   (order-domain.test.ts, 3 tests) queda ROJO con la firma nueva de
+//   crear() — es el primer paso de la parte 2 (mié).
+// - Commit: order-api (dominio + adapter + service + spec) + esta task.
+// - Anki: tanda + batsu. Japonés: lo que te dejaste.
+//
+// NOTA de Reimu: hoy el aggregate deja de ser una bolsa con dos números.
+// Lo que vas a sentir: tsc te grita en 5 lugares a la vez. Son 5 llamadas
+// a la MISMA función que cambió de firma — UNA cosa, no cinco. Error
+// nuevo = avanzaste (ya lo sabes: el jueves deshiciste un acierto por
+// miedo al segundo error). Si te pierdes: dime la línea del error, no
+// «está roto».
+//
+// FOOTER: sin lectura externa hoy — A.1 es TU commit 5e6608b. Anclas
+// verificadas el 30-nov contra order-api dbe4a55: service 21-34
+// (cliente), 35-38 (crear), 42 (guardar); adapter 16 (findOneBy), 18 y
+// 22 (crear), 21 (find), 24-29 (guardar); dominio 5-7 (campos), 9-16
+// (constructor), 18-26 (crear), 28-34 (agregarItem); spec 68 y 81
+// (crear), 56-60 (aserciones de create); Pedidos.tsx 5-12 y 38-40. DB
+// (copia, lectura): 212 pedidos, 11 clientes, precio NULL ×212, item y
+// clienteId llenos ×212 — y la columna clienteId es NULLABLE en la
+// tabla. Smoke del 30-nov en COPIA del repo (el tuyo intacto): dominio
+// solo → tsc 5 errores TS2554 (spec 68/81, service 37, adapter 18/22);
+// adapter+service+spec → tsc 0, 8 verdes + 1 todo; en vivo: POST 201 ×2
+// (cliente 5 y cliente nuevo 12), id 999 → 404, item "" → 400, GET 214
+// con id/item/cliente, fila vieja con precio null y total 0; sin
+// relations → GET 500; guardar sin cliente → 201 con fila huérfana.
