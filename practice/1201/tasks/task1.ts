@@ -17,6 +17,12 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
+// ═══ REIMU (corrección, Dic 1) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
+// Mañana (mié 2-dic) = B.0 → B.5 + C (lo que queda de la parte 1). La parte
+// 2 pasa al jue 3-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
+// el del W.1 (React pinta undefined como nada) es el que importa. Salió con
+// fog y migraña. Eso vale más que cuando sale fácil.
+//
 // ═══════════ WARM-UP (2 puntos) ═══════════
 //
 // 0. COBRO DE C.1. El viernes escribiste «ni idea» ante «¿qué ganaste
@@ -29,7 +35,16 @@
 //        DOS líneas, con los números adentro. (Invertir la dependencia =
 //        el service pide una interfaz TUYA en vez del Repository de
 //        TypeORM.)
-//          R.P.:
+//          R.P.: Antes fingía TypeORM, ahora finge interface, y realmente nada, ya que no se enteran, solo habría que modificar el repositorio y ya no? De 3 mockImplementations pasó a 0.
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; el «3 → 0» lo agregó Gabriel en vivo. Falta el stat del diff: 1 archivo, +54/−107 líneas, 154 → 101 — verificado por Reimu en order-api.)
+//          ── REIMU (corrección, Dic 1): correcta, y llegó en 3 rondas con fog.
+//          Lo que te faltaba no era la idea, era DÓNDE mirar: los nombres del
+//          fako. Jueves: find/findOneBy/save/remove (TypeORM). Lunes:
+//          buscarPorId/guardar/buscarTodos/eliminar (tu interface). Esa lista
+//          ES la evidencia. Precisión de entrevista: no se MODIFICA el
+//          repositorio, se escribe OTRO adapter que implemente la misma
+//          interface y se cambia la línea del module que ata el token a la clase.
+//          Stat del diff: 1 archivo, +54/−107 (154 → 101 líneas).
 //
 // 1. TU PANTALLA HOY. order-frontend/src/Pedidos.tsx, líneas 5-12: el
 //    tipo ApiOrder espera id, item, cantidad y cliente. Línea 38:
@@ -38,7 +53,17 @@
 //        (sin botar nada): ¿qué texto lleva cada fila de /pedidos en el
 //        nombre y en el pedido? ¿Y qué imprime `cantidad` si la API
 //        manda {value: 2} donde el tipo dice number?
-//          R.P.:
+//          R.P.: 1) Devuelve "Cliente sin Nombre" cómo default.
+//          2) undefined si no me equivoco, aunque debería explotar.
+//          3)  NaN, no? Porque se le está pasando cómo objeto.
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el mié 2-dic)
+//          ── REIMU (corrección, Dic 1): 1 y 2 bien; el «debería explotar» no.
+//          Corrido con TU Pedido.tsx en jsdom: item undefined pinta
+//          `<li>Cliente sin nombre quiere 2 unidades de !</li>` — React a
+//          undefined lo pinta como nada, el hueco queda vacío. El tipo ApiOrder
+//          dice `item: string`, pero el JSON que llega no lee tipos.
+//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el miércoles
+//          en la pantalla: no la edits después de verla, la predicción es el dato.
 //
 // ═══════════ PARTE A — TU CÓDIGO DE HACE UN MES (corto) ═══════════
 //
@@ -46,7 +71,9 @@
 //       git show 5e6608b -- src/orders/orders.service.ts
 //     (a) ¿Qué opción le pasaste al find() para que el cliente llegara
 //        dentro del pedido? Cópiala exacta. La necesitas en B.2(b).
-//          R.P.:
+//          R.P.: La de relación "return this.ordersRepository.find({ relations: { cliente: true } })"
+//          ── REIMU (corrección, Dic 1): exacta. Es la línea 16 del commit
+//          5e6608b (con `;`). Es la que B.2(b) te va a pedir.
 //
 // ═══════════ PARTE B — DOMINIO → ADAPTER → SERVICE → EN VIVO ═══════════
 //
