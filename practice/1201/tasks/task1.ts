@@ -1,6 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = vie 4-dic: lo que queda
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 6-dic (a calibrar al
+// cerrar la parte 1): lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
 // order-api dbe4a55 (spec 8 verdes + 1 todo, push OK). DB consultada
@@ -17,9 +18,11 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (corrección, Dic 1) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
-// Jueves (3-dic, trabajado) = B.0 → B.5 + C (lo que queda de la parte 1; el
-// mié 2 fue libre por el servicio comunitario). La parte 2 pasa al vie 4-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
+// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 4) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
+// Sábado (5-dic) = B.0 → B.5 + C (lo que queda de la parte 1), SOLO si amanece
+// sin fiebre: el jue 3 se te fue con tu papá y el vie 4 fue baja médica (fiebre,
+// cuadro viral). Si el cuerpo pesa, B.0 + B.1 y el día cuenta; el resto fluye.
+// La parte 2 pasa al dom 6-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
 // el del W.1 (React pinta undefined como nada) es el que importa. Salió con
 // fog y migraña. Eso vale más que cuando sale fácil.
 //
@@ -56,13 +59,13 @@
 //          R.P.: 1) Devuelve "Cliente sin Nombre" cómo default.
 //          2) undefined si no me equivoco, aunque debería explotar.
 //          3)  NaN, no? Porque se le está pasando cómo objeto.
-//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el vie 4-dic)
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el dom 6-dic)
 //          ── REIMU (corrección, Dic 1): 1 y 2 bien; el «debería explotar» no.
 //          Corrido con TU Pedido.tsx en jsdom: item undefined pinta
 //          `<li>Cliente sin nombre quiere 2 unidades de !</li>` — React a
 //          undefined lo pinta como nada, el hueco queda vacío. El tipo ApiOrder
 //          dice `item: string`, pero el JSON que llega no lee tipos.
-//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el viernes
+//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el domingo
 //          en la pantalla: no la edits después de verla, la predicción es el dato.
 //
 // ═══════════ PARTE A — TU CÓDIGO DE HACE UN MES (corto) ═══════════
@@ -176,7 +179,7 @@
 // - tsc 0 en order-api (npx tsc --noEmit) y vitest 8 verdes + 1 todo.
 // - NO toques hoy order-frontend: su test del dominio
 //   (order-domain.test.ts, 3 tests) queda ROJO con la firma nueva de
-//   crear() — es el primer paso de la parte 2 (vie).
+//   crear() — es el primer paso de la parte 2 (dom).
 // - Commit: order-api (dominio + adapter + service + spec) + esta task.
 // - Anki: tanda + batsu. Japonés: lo que te dejaste.
 //
