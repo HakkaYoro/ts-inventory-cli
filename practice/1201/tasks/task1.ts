@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 6-dic (a calibrar al
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = vie 11-dic (a calibrar al
 // cerrar la parte 1): lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
@@ -18,11 +18,12 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 4) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
-// Sábado (5-dic) = B.0 → B.5 + C (lo que queda de la parte 1), SOLO si amanece
-// sin fiebre: el jue 3 se te fue con tu papá y el vie 4 fue baja médica (fiebre,
-// cuadro viral). Si el cuerpo pesa, B.0 + B.1 y el día cuenta; el resto fluye.
-// La parte 2 pasa al dom 6-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
+// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 8) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
+// Miércoles (9-dic) = B.0 → B.5 + C (lo que queda de la parte 1), SOLO si llevas
+// 24 horas reales sin fiebre: del sáb 5 al mar 8 el cuadro no bajó (37.6 → 38.3,
+// amígdalas, sueño roto) y el jue 3 se te fue con tu papá. Si la fiebre volvió, no
+// hay task: médico y avísame. Si el cuerpo pesa, B.0 + B.1 y el día cuenta.
+// La parte 2 pasa al vie 11-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
 // el del W.1 (React pinta undefined como nada) es el que importa. Salió con
 // fog y migraña. Eso vale más que cuando sale fácil.
 //
@@ -59,7 +60,7 @@
 //          R.P.: 1) Devuelve "Cliente sin Nombre" cómo default.
 //          2) undefined si no me equivoco, aunque debería explotar.
 //          3)  NaN, no? Porque se le está pasando cómo objeto.
-//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el dom 6-dic)
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el vie 11-dic)
 //          ── REIMU (corrección, Dic 1): 1 y 2 bien; el «debería explotar» no.
 //          Corrido con TU Pedido.tsx en jsdom: item undefined pinta
 //          `<li>Cliente sin nombre quiere 2 unidades de !</li>` — React a
