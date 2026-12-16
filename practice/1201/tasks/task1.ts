@@ -18,15 +18,16 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 16) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
-// Regreso oficial: miércoles 16-dic, con alta médica. MODO SUAVE, día 1 de 2 de
-// entrada: Anki 15 min de repaso (sin nuevas) + este banner + B.0 + B.1, y el día
-// CUENTA. No sigas: después de 15 días sin task, lo prohibido es la task entera.
-// Del sáb 5 al mar 15 el cuerpo no dio (fiebre 4 días, mareos, bajón, migraña,
-// inscripción UAH) — no hubo task ni cobro. Si el mareo o la migraña vuelven:
-// paras, el día cuenta igual y me avisas.
-// Día 2 = VIERNES 18 (B.2 → B.5 + C + tanda completa); jueves libre de siempre;
-// la parte 2 pasa al SÁBADO 19. Lee los 3 bloques de abajo ANTES de abrir el editor:
+// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 16, tarde) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
+// Regreso oficial: JUEVES 17-dic trabajado (swap: el miércoles 16 lo dormiste —
+// día pedido, sin culpa). MODO SUAVE, día 1 de 2 de entrada: Anki 15 min de
+// repaso (sin nuevas) + este banner + B.0 + B.1, y el día CUENTA. No sigas:
+// después de 15 días sin task, lo prohibido es la task entera. Si sales de casa,
+// hazlo ANTES de salir. Del sáb 5 al mar 15 el cuerpo no dio (fiebre 4 días,
+// mareos, bajón, migraña, inscripción UAH) — no hubo task ni cobro. Si el mareo
+// o la migraña vuelven: paras, el día cuenta igual y me avisas.
+// Día 2 = VIERNES 18 (B.2 → B.5 + C + tanda completa); la parte 2 pasa al SÁBADO 19.
+// Lee los 3 bloques de abajo ANTES de abrir el editor:
 // el del W.1 (React pinta undefined como nada) es el que importa. Salió con
 // fog y migraña. Eso vale más que cuando sale fácil.
 //
