@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = vie 11-dic (a calibrar al
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = sáb 19-dic (a calibrar al
 // cerrar la parte 1): lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
@@ -18,12 +18,15 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 8) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
-// Miércoles (9-dic) = B.0 → B.5 + C (lo que queda de la parte 1), SOLO si llevas
-// 24 horas reales sin fiebre: del sáb 5 al mar 8 el cuadro no bajó (37.6 → 38.3,
-// amígdalas, sueño roto) y el jue 3 se te fue con tu papá. Si la fiebre volvió, no
-// hay task: médico y avísame. Si el cuerpo pesa, B.0 + B.1 y el día cuenta.
-// La parte 2 pasa al vie 11-dic. Lee los 3 bloques de abajo ANTES de abrir el editor:
+// ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 16) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
+// Regreso oficial: miércoles 16-dic, con alta médica. MODO SUAVE, día 1 de 2 de
+// entrada: Anki 15 min de repaso (sin nuevas) + este banner + B.0 + B.1, y el día
+// CUENTA. No sigas: después de 15 días sin task, lo prohibido es la task entera.
+// Del sáb 5 al mar 15 el cuerpo no dio (fiebre 4 días, mareos, bajón, migraña,
+// inscripción UAH) — no hubo task ni cobro. Si el mareo o la migraña vuelven:
+// paras, el día cuenta igual y me avisas.
+// Día 2 = VIERNES 18 (B.2 → B.5 + C + tanda completa); jueves libre de siempre;
+// la parte 2 pasa al SÁBADO 19. Lee los 3 bloques de abajo ANTES de abrir el editor:
 // el del W.1 (React pinta undefined como nada) es el que importa. Salió con
 // fog y migraña. Eso vale más que cuando sale fácil.
 //
@@ -60,13 +63,13 @@
 //          R.P.: 1) Devuelve "Cliente sin Nombre" cómo default.
 //          2) undefined si no me equivoco, aunque debería explotar.
 //          3)  NaN, no? Porque se le está pasando cómo objeto.
-//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el vie 11-dic)
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el sáb 19-dic)
 //          ── REIMU (corrección, Dic 1): 1 y 2 bien; el «debería explotar» no.
 //          Corrido con TU Pedido.tsx en jsdom: item undefined pinta
 //          `<li>Cliente sin nombre quiere 2 unidades de !</li>` — React a
 //          undefined lo pinta como nada, el hueco queda vacío. El tipo ApiOrder
 //          dice `item: string`, pero el JSON que llega no lee tipos.
-//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el domingo
+//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el sábado 19
 //          en la pantalla: no la edits después de verla, la predicción es el dato.
 //
 // ═══════════ PARTE A — TU CÓDIGO DE HACE UN MES (corto) ═══════════
