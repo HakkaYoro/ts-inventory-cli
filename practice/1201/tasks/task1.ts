@@ -18,6 +18,19 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
+// ═══ REIMU (Dic 17, cierre del día 1 de entrada — migraña) — LEELO EL VIERNES
+// ANTES DE ABRIR EL EDITOR. Hoy cuenta: banner + B.0 escrito + el VO creado
+// (order-api, sin commit todavía). Queda: el paso 2 de B.1 y todo B.2 → B.5
+// + C. El viernes, en este orden:
+//   1. Primera línea de código: en cliente-del-negocio.ts el constructor
+//      tiene que LLAMAR a tu validate (hoy no lo llama — mira el bloque bajo
+//      el resultado de B.1). Es UNA línea.
+//   2. Después order.entity.ts: tres campos nuevos (id, item, cliente) y
+//      crear() recibiéndolos. PREDICE los errores de tsc ANTES de correr.
+//   3. Recién ahí B.2 → B.5 + C, predicción antes de cada corrida.
+// La corrección clave del día es esa: una regla que nadie llama no valida
+// nada, y tsc da 0 igual. Anki hoy sin nuevas; tanda completa el viernes.
+//
 // ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 16, tarde) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
 // Regreso oficial: JUEVES 17-dic trabajado (swap: el miércoles 16 lo dormiste —
 // día pedido, sin culpa). MODO SUAVE, día 1 de 2 de entrada: Anki 15 min de
@@ -89,10 +102,17 @@
 //     pide. Dos caminos válidos: (1) guardar solo el id del cliente;
 //     (2) guardar id + nomCompleto. Mira Pedidos.tsx línea 38 otra vez.
 //     (a) ¿Cuál eliges y por qué? UNA línea con la razón.
-//          R.P.:
+//          R.P.: Prefiero la 2, porque si elijo solo ID, solo se pintaría en pantalla el ID, mientras que con nomCompleto, se pinta el nombre del pedido.
+//          ── REIMU (corrección, Dic 17): la elección vale y el motivo ya es el de la línea
+//          38: la pantalla lee el nombre desde el pedido. Dos precisiones: es el nombre
+//          del CLIENTE del pedido, y nada más. Lo de si el camino 1 pintaría el id es
+//          tu predicción de (b): queda escrita, sin confirmar ni negar.
 //     (b) PREDICE qué verá /pedidos en la columna del cliente con CADA
 //        camino (dos líneas).
-//          R.P.:
+//          R.P.: En 1) Solo se vería ID, el 2) nomCompleto o ID + nomCompleto en cada pedido.
+//          ── REIMU (corrección, Dic 17): dos caminos en una sola línea; la forma era una
+//          línea por camino. Vale igual: es TU predicción y se queda tal cual — no la
+//          toques después de ver la pantalla. El sábado se cobra en /pedidos de verdad.
 //
 // B.1 EL DOMINIO. domain/entities/order.entity.ts: OrderDelNegocio gana
 //     id, item y cliente (según tu B.0). REGLA DDD de la casa: cero
@@ -104,8 +124,21 @@
 //     constructor viejo: actualízalo o retíralo con una línea de razón —
 //     nada de código muerto. Corre: npx tsc --noEmit
 //     PREDICCIÓN antes de correr: ¿cuántos errores y en qué archivos?
-//          R.P. (predicción):
-//          R.P. (resultado — cuántos, qué familia de error, qué archivos):
+//          R.P. (predicción): No entiendo la pregunta. Pero si tengo que decir algo, creo que sería 4 errores mínimo, por cosas no implementadas.
+//          ── REIMU (corrección, Dic 17): «no entiendo la pregunta» fue honesto, y la
+//          pregunta venía en un párrafo demasiado denso — calibración mía, no tuya.
+//          Pelada: si cambias los argumentos de crear(), dejan de compilar todos los que
+//          siguen llamándolo con los argumentos viejos. La pregunta es solo quiénes son
+//          y cuántos. «4 mínimo, por cosas no implementadas» no es eso: no falta código,
+//          cambian firmas. La predicción se escribe el viernes, ANTES de tocar la entity.
+//          R.P. (resultado — cuántos, qué familia de error, qué archivos): ¿? No me salió ningún error.
+//          ── REIMU (corrección, Dic 17): el 0 es real y es el dato del día. Cuando lo
+//          corriste (12:08) order-api estaba sin tocar: un repo intacto siempre da 0.
+//          Después creaste el VO y sigue dando 0 — y ahí está la trampa: escribiste
+//          validate con las dos reglas correctas, pero el constructor NUNCA lo llama
+//          (líneas 5-8 del archivo). Corrido en vivo: id 0, id -3, id 2.5, NaN, nombre
+//          '' y nombre '   ' entran todos. Una regla que nadie llama no valida nada, y
+//          tsc no la ve. Fix el viernes: UNA línea. Molde: tu money.ts, línea 5.
 //
 // B.2 EL ADAPTER. typeorm-orders.repository.ts. Tres cosas:
 //     (a) guardar (líneas 24-29): guarda el pedido COMPLETO — item,
