@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = sáb 19-dic (a calibrar al
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 20-dic (a calibrar al
 // cerrar la parte 1): lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
@@ -18,10 +18,15 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (Dic 17, cierre del día 1 de entrada — migraña) — LEELO EL VIERNES
+// ═══ REIMU (Dic 18, vie — LIBRE DECIDIDO: día entero en la calle, 31°C, llegaste cansado y dormiste) ═══
+// RE-FECHA: el día 2 de la entrada pasa al SÁBADO 19 (VO + entity + B.2 → B.5 + C) y la
+// parte 2 al DOMINGO 20. ETA: MIÉ 13-ENE-2027. Las fechas del banner de abajo ya están
+// re-escritas a sábado/domingo; lo que no cambió es el orden ni el contenido.
+// ═══════════════════════════════════════════════════════════════════════════════════════════
+// ═══ REIMU (Dic 17, cierre del día 1 de entrada — migraña) — LEELO EL SÁBADO
 // ANTES DE ABRIR EL EDITOR. Hoy cuenta: banner + B.0 escrito + el VO creado
 // (order-api, sin commit todavía). Queda: el paso 2 de B.1 y todo B.2 → B.5
-// + C. El viernes, en este orden:
+// + C. El sábado, en este orden:
 //   1. Primera línea de código: en cliente-del-negocio.ts el constructor
 //      tiene que LLAMAR a tu validate (hoy no lo llama — mira el bloque bajo
 //      el resultado de B.1). Es UNA línea.
@@ -29,7 +34,7 @@
 //      crear() recibiéndolos. PREDICE los errores de tsc ANTES de correr.
 //   3. Recién ahí B.2 → B.5 + C, predicción antes de cada corrida.
 // La corrección clave del día es esa: una regla que nadie llama no valida
-// nada, y tsc da 0 igual. Anki hoy sin nuevas; tanda completa el viernes.
+// nada, y tsc da 0 igual. Anki hoy sin nuevas; tanda completa el sábado.
 //
 // ═══ REIMU (corrección, Dic 1 — fechas re-fechadas Dic 16, tarde) — CIERRE MÍNIMO: W.0 + W.1 + A.1 cumplidos.
 // Regreso oficial: JUEVES 17-dic trabajado (swap: el miércoles 16 lo dormiste —
@@ -39,7 +44,7 @@
 // hazlo ANTES de salir. Del sáb 5 al mar 15 el cuerpo no dio (fiebre 4 días,
 // mareos, bajón, migraña, inscripción UAH) — no hubo task ni cobro. Si el mareo
 // o la migraña vuelven: paras, el día cuenta igual y me avisas.
-// Día 2 = VIERNES 18 (B.2 → B.5 + C + tanda completa); la parte 2 pasa al SÁBADO 19.
+// Día 2 = SÁBADO 19 (VO + entity + B.2 → B.5 + C + tanda completa; el vie 18 fue libre decidido); la parte 2 pasa al DOMINGO 20.
 // Lee los 3 bloques de abajo ANTES de abrir el editor:
 // el del W.1 (React pinta undefined como nada) es el que importa. Salió con
 // fog y migraña. Eso vale más que cuando sale fácil.
@@ -77,13 +82,13 @@
 //          R.P.: 1) Devuelve "Cliente sin Nombre" cómo default.
 //          2) undefined si no me equivoco, aunque debería explotar.
 //          3)  NaN, no? Porque se le está pasando cómo objeto.
-//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el sáb 19-dic)
+//          (dictado por chat, 1-dic — pegado verbatim por Reimu; la predicción del 3 se cobra en la pantalla el dom 20-dic)
 //          ── REIMU (corrección, Dic 1): 1 y 2 bien; el «debería explotar» no.
 //          Corrido con TU Pedido.tsx en jsdom: item undefined pinta
 //          `<li>Cliente sin nombre quiere 2 unidades de !</li>` — React a
 //          undefined lo pinta como nada, el hueco queda vacío. El tipo ApiOrder
 //          dice `item: string`, pero el JSON que llega no lee tipos.
-//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el sábado 19
+//          El 3 (NaN) queda como tu predicción, tal cual. Se cobra el domingo 20
 //          en la pantalla: no la edits después de verla, la predicción es el dato.
 //
 // ═══════════ PARTE A — TU CÓDIGO DE HACE UN MES (corto) ═══════════
@@ -130,7 +135,7 @@
 //          Pelada: si cambias los argumentos de crear(), dejan de compilar todos los que
 //          siguen llamándolo con los argumentos viejos. La pregunta es solo quiénes son
 //          y cuántos. «4 mínimo, por cosas no implementadas» no es eso: no falta código,
-//          cambian firmas. La predicción se escribe el viernes, ANTES de tocar la entity.
+//          cambian firmas. La predicción se escribe el sábado, ANTES de tocar la entity.
 //          R.P. (resultado — cuántos, qué familia de error, qué archivos): ¿? No me salió ningún error.
 //          ── REIMU (corrección, Dic 17): el 0 es real y es el dato del día. Cuando lo
 //          corriste (12:08) order-api estaba sin tocar: un repo intacto siempre da 0.
@@ -138,7 +143,7 @@
 //          validate con las dos reglas correctas, pero el constructor NUNCA lo llama
 //          (líneas 5-8 del archivo). Corrido en vivo: id 0, id -3, id 2.5, NaN, nombre
 //          '' y nombre '   ' entran todos. Una regla que nadie llama no valida nada, y
-//          tsc no la ve. Fix el viernes: UNA línea. Molde: tu money.ts, línea 5.
+//          tsc no la ve. Fix el sábado: UNA línea. Molde: tu money.ts, línea 5.
 //
 // B.2 EL ADAPTER. typeorm-orders.repository.ts. Tres cosas:
 //     (a) guardar (líneas 24-29): guarda el pedido COMPLETO — item,
