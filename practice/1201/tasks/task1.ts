@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 20-dic (a calibrar al
+// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 27-dic (a calibrar al
 // cerrar la parte 1): lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
@@ -17,6 +17,19 @@
 // el POST responde 201. Son 3 archivos tuyos de order-api (dominio,
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
+//
+// ═══ REIMU (Dic 24, jue — Nochebuena, desde tu laptop. LEELO EL SÁBADO 26 ANTES DE ABRIR) ═══
+// El paso 1 del banner de abajo YA ESTÁ: guardaste la línea y el constructor del VO llama a
+// validate (verificado desde la PC: id 0 / -3 / 2.5 / NaN y nombre '' / '   ' truenan; id 5
+// 'Ana' pasa; tsc 0; 8 verdes + 1 todo). Commit 8270746. B.1 cerrada — el jueves cuenta.
+// RE-FECHA: del 19 al 23 no hubo task (cine con tu papá, limpieza, tu cumpleaños, descanso,
+// cine con Michel) y mañana Navidad libre → DRIFT_BASE 86, ETA MAR 19-ENE-2027.
+//   SÁBADO 26 = día 2: empieza por el paso 2 de abajo (order.entity.ts con la predicción de
+//   tsc ANTES) y sigue con B.2 → B.5 + C. DOMINGO 27 = parte 2. LUNES 28 = D44 (a calibrar).
+// Un detalle para el C, no es error: en tu VO asignas primero y validas después; en money.ts
+// validas primero y asignas después. El resultado es igual porque el throw descarta el objeto.
+// Piénsalo para C.1: ¿cuál de los dos lee mejor como «lo inválido no nace» y por qué?
+// ═══════════════════════════════════════════════════════════════════════════════════════════
 //
 // ═══ REIMU (Dic 18, vie — LIBRE DECIDIDO: día entero en la calle, 31°C, llegaste cansado y dormiste) ═══
 // RE-FECHA: el día 2 de la entrada pasa al SÁBADO 19 (VO + entity + B.2 → B.5 + C) y la
@@ -144,6 +157,9 @@
 //          (líneas 5-8 del archivo). Corrido en vivo: id 0, id -3, id 2.5, NaN, nombre
 //          '' y nombre '   ' entran todos. Una regla que nadie llama no valida nada, y
 //          tsc no la ve. Fix el sábado: UNA línea. Molde: tu money.ts, línea 5.
+//          ── REIMU (Dic 24, jue): HECHO — la línea entró desde la laptop Windows (commit
+//          8270746). Corrido en vivo: id 0 / -3 / 2.5 / NaN y nombre '' / '   ' truenan
+//          todos, id 5 'Ana' pasa. B.1 cerrada; el jueves cuenta como trabajado.
 //
 // B.2 EL ADAPTER. typeorm-orders.repository.ts. Tres cosas:
 //     (a) guardar (líneas 24-29): guarda el pedido COMPLETO — item,
