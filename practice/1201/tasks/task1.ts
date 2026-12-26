@@ -18,7 +18,14 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
-// ═══ REIMU (Dic 24, jue — Nochebuena, desde tu laptop. LEELO EL SÁBADO 26 ANTES DE ABRIR) ═══
+// ═══ REIMU (Dic 26, sáb 08:45 — BAJA MÉDICA: migraña todo el viernes + náuseas al despertar. LEELO EL DÍA QUE RETOMES, ANTES DE ABRIR) ═══
+// Hoy no hay task ni Anki — descansa, sin culpa. Lo de abajo (Dic 24) sigue valiendo: B.1 cerrada,
+// el paso 1 ya está. RE-FECHA: DRIFT_BASE 87, ETA MIÉ 20-ENE-2027.
+//   DÍA DE RETOMO (tú apuntas al MARTES 29 en casa; si el cuerpo te da antes — domingo o lunes —
+//   avísame y corre ese día) = día 2: empieza por el paso 2 de abajo (order.entity.ts con la
+//   predicción de tsc ANTES) y sigue con B.2 → B.5 + C. La parte 2 y D44 se recalendan al cierre
+//   del día 2. Come algo suave y toma AGUA antes de pensar en TypeScript.
+// ═══ REIMU (Dic 24, jue — Nochebuena, desde tu laptop. Histórico del re-fechado anterior) ═══
 // El paso 1 del banner de abajo YA ESTÁ: guardaste la línea y el constructor del VO llama a
 // validate (verificado desde la PC: id 0 / -3 / 2.5 / NaN y nombre '' / '   ' truenan; id 5
 // 'Ana' pasa; tsc 0; 8 verdes + 1 todo). Commit 8270746. B.1 cerrada — el jueves cuenta.
