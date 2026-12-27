@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
-// ESTADO: CALIBRADA — PARTE 1 DE 2. Parte 2 = dom 27-dic (a calibrar al
-// cerrar la parte 1): lo que queda
+// ESTADO: PARTE 1, día 2 ABIERTO (retomo suave dom 27: predicción de tsc de
+// B.1 escrita, sin código; día 2 = lun 28 o mar 29). Parte 2 = a recalendar
+// al cierre del día 2: lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
 // order-api dbe4a55 (spec 8 verdes + 1 todo, push OK). DB consultada
@@ -18,6 +19,15 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
+// ═══ REIMU (Dic 27, dom ~18:00 — RETOMO SUAVE desde la laptop, en casa de tu papá) ═══
+// Hoy cuenta, aunque sientas que no hiciste nada: escribiste la predicción de tsc de
+// B.1 con número y razón (está bajo la corrección del Dic 24, en B.1). NO la toques
+// ni la reescribas: la responde el tsc el día que edites. Sin código: order-api sigue
+// en 8270746. DRIFT_BASE 87 y ETA MIÉ 20-ENE-2027 SIN cambio.
+//   DÍA 2 (LUN 28 o MAR 29 en casa — tú decides, avísame): paso 1 = la entity
+//   (order.entity.ts: id, item, cliente) → npx tsc --noEmit → pégame la salida
+//   → B.2 → B.5 + C. La parte 2 y D44 se recalendran al cerrar el día 2.
+//   Con la cabeza espesa: la entity y paramos — el día cuenta igual.
 // ═══ REIMU (Dic 26, sáb 08:45 — BAJA MÉDICA: migraña todo el viernes + náuseas al despertar. LEELO EL DÍA QUE RETOMES, ANTES DE ABRIR) ═══
 // Hoy no hay task ni Anki — descansa, sin culpa. Lo de abajo (Dic 24) sigue valiendo: B.1 cerrada,
 // el paso 1 ya está. RE-FECHA: DRIFT_BASE 87, ETA MIÉ 20-ENE-2027.
@@ -167,6 +177,19 @@
 //          ── REIMU (Dic 24, jue): HECHO — la línea entró desde la laptop Windows (commit
 //          8270746). Corrido en vivo: id 0 / -3 / 2.5 / NaN y nombre '' / '   ' truenan
 //          todos, id 5 'Ana' pasa. B.1 cerrada; el jueves cuenta como trabajado.
+//          R.P. (predicción — retomo dom 27, dictada por chat; pegada verbatim por Reimu):
+//          «En order-domain, orders.service y type-orm.repository cierto? Y deberían
+//          ser... más de 3 por lo menos. No?»
+//          «No hice nada, no logro concentrarme, pero ya me siento mejor. Y debería ser
+//          por argumentos faltantes, 5 llamadas afectadas cierto?»
+//          ── REIMU (Dic 27): queda escrita tal cual: 5 llamadas, argumentos faltantes.
+//          No te la confirmo ni te la corrijo — la responde el tsc el día que edites
+//          la entity, y se cobra contra lo que salga (el conteo exacto de llamadas se
+//          escribe acá después de esa corrida). Los archivos que nombraste existen y
+//          llaman a crear( — con andamio de conteo mío (el buscador, «cuenta llamadas,
+//          no archivos, solo order-api»); el número lo pusiste tú. La misma pregunta
+//          del Dic 17 te dio «no entiendo la pregunta». Día de retomo suave: sin código,
+//          el día cuenta. DRIFT 87 / ETA 20-ene sin cambio.
 //
 // B.2 EL ADAPTER. typeorm-orders.repository.ts. Tres cosas:
 //     (a) guardar (líneas 24-29): guarda el pedido COMPLETO — item,
