@@ -28,6 +28,10 @@
 //   (order.entity.ts: id, item, cliente) → npx tsc --noEmit → pégame la salida
 //   → B.2 → B.5 + C. La parte 2 y D44 se recalendran al cerrar el día 2.
 //   Con la cabeza espesa: la entity y paramos — el día cuenta igual.
+//   MÉTODO NUEVO (por lo de «leo el código pero no puedo editarlo»): antes de abrir el editor,
+//   10 min de Anki SOLO repaso del mazo TS. La entity NO la escribes desde cero: pídeme el
+//   andamio por chat (llega con huecos; una tanda por ronda, tsc tras cada una). Bloques de
+//   25 min; al primer «???», paras y me dices la línea. Tu predicción del tsc se cobra igual.
 // ═══ REIMU (Dic 26, sáb 08:45 — BAJA MÉDICA: migraña todo el viernes + náuseas al despertar. LEELO EL DÍA QUE RETOMES, ANTES DE ABRIR) ═══
 // Hoy no hay task ni Anki — descansa, sin culpa. Lo de abajo (Dic 24) sigue valiendo: B.1 cerrada,
 // el paso 1 ya está. RE-FECHA: DRIFT_BASE 87, ETA MIÉ 20-ENE-2027.
