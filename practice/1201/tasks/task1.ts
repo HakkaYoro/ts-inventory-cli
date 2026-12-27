@@ -24,7 +24,7 @@
 // B.1 con número y razón (está bajo la corrección del Dic 24, en B.1). NO la toques
 // ni la reescribas: la responde el tsc el día que edites. Sin código: order-api sigue
 // en 8270746. DRIFT_BASE 87 y ETA MIÉ 20-ENE-2027 SIN cambio.
-//   DÍA 2 (LUN 28 o MAR 29 en casa — tú decides, avísame): paso 1 = la entity
+//   DÍA 2 = LUN 28 en casa (día de ventanas: panes de jamón) o MAR 29: paso 1 = la entity
 //   (order.entity.ts: id, item, cliente) → npx tsc --noEmit → pégame la salida
 //   → B.2 → B.5 + C. La parte 2 y D44 se recalendran al cerrar el día 2.
 //   Con la cabeza espesa: la entity y paramos — el día cuenta igual.
@@ -32,6 +32,9 @@
 //   10 min de Anki SOLO repaso del mazo TS. La entity NO la escribes desde cero: pídeme el
 //   andamio por chat (llega con huecos; una tanda por ronda, tsc tras cada una). Bloques de
 //   25 min; al primer «???», paras y me dices la línea. Tu predicción del tsc se cobra igual.
+//   LO PACTADO EL DOMINGO (17:50): lunes, mínimo asegurado = 15 min de Anki TS (solo repaso,
+//   sin nuevas). Si hay ventana, pídeme el andamio: UNA tanda son 4 huecos y con eso el día
+//   cuenta; solo Anki no cuenta como task (+1). La tanda va antes de cocinar, no al final.
 // ═══ REIMU (Dic 26, sáb 08:45 — BAJA MÉDICA: migraña todo el viernes + náuseas al despertar. LEELO EL DÍA QUE RETOMES, ANTES DE ABRIR) ═══
 // Hoy no hay task ni Anki — descansa, sin culpa. Lo de abajo (Dic 24) sigue valiendo: B.1 cerrada,
 // el paso 1 ya está. RE-FECHA: DRIFT_BASE 87, ETA MIÉ 20-ENE-2027.
