@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // TASK D43 — MAR 1-DIC · Fase 4 día 5 — EL PEDIDO APRENDE A SER UN PEDIDO
 // ESTADO: PARTE 1, día 2 ABIERTO (retomo suave dom 27: predicción de tsc de
-// B.1 escrita, sin código; día 2 = lun 28 o mar 29). Parte 2 = a recalendar
+// B.1 escrita, sin código; lun 28 Anki sin task, mar 29 traslado sin task;
+// día 2 = MIÉ 30 en casa, después de desayunar). Parte 2 = a recalendar
 // al cierre del día 2: lo que queda
 // afuera del API (el test del dominio en order-frontend, la forma del
 // GET y la pantalla /pedidos). Repos al cierre del lun 30-nov:
@@ -19,6 +20,15 @@
 // adapter, service) + 2 tests del spec. Un paso por ronda, con la
 // salida pegada después de cada uno.
 //
+// ═══ REIMU (Dic 29, mar ~19:55 — registro del despacho: lun 28 y mar 29 sin task. LEELO EL MIÉRCOLES ANTES DE EMPEZAR) ═══
+// Lunes: Anki sí, task no (casa de tu papá, sin privacidad). Martes: sin task ni Anki
+// (cita cancelada, traslado, llegaste a casa ~19:40). Los dos días van a la cuenta sin
+// nota ni cobro. order-api sigue en 8270746, la entity intacta. DRIFT_BASE 89, ETA SÁB 23-ENE-2027.
+//   MIÉRCOLES 30 = DÍA 2, en tu escritorio, cita de 25 min DESPUÉS DE DESAYUNAR:
+//   10 min de Anki TS (solo repaso) → me lees la entity (nombres → cuerpo → crear(4, 250),
+//   por voz si quieres) → andamio por tandas con tsc tras cada una (pídemelo por chat).
+//   Bloques de 25 min; al primer «???», paras y me dices la línea. La predicción del
+//   domingo no se toca. Come a tiempo. Mañana el reminder te dice lo mismo.
 // ═══ REIMU (Dic 27, dom ~18:00 — RETOMO SUAVE desde la laptop, en casa de tu papá) ═══
 // Hoy cuenta, aunque sientas que no hiciste nada: escribiste la predicción de tsc de
 // B.1 con número y razón (está bajo la corrección del Dic 24, en B.1). NO la toques
